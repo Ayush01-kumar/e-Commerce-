@@ -46,23 +46,76 @@ svg {
 }
 .logo {
   display: inline-block;
-  font: bold 30px/0.92 Arial;
-  letter-spacing: -1.7px;
+  font:
+    italic 900 32px/1 Arial,
+    sans-serif;
+  letter-spacing: -1.8px;
+  padding: 0 4px;
 }
 .logo svg {
   display: block;
-  width: 82px;
-  margin-top: -1px;
+  width: 2.85em;
+  margin: -0.06em auto 0;
 }
-.bar b {
+.bar > a:not(.logo),
+.delivery {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.delivery {
+  text-align: left;
+}
+.accountLink small {
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.accountLink svg,
+.ordersLink svg {
+  display: none;
+}
+.cartLink {
+  position: relative;
+}
+.cartLink b {
   position: absolute;
-  top: -14px;
-  left: 11px;
-  color: #ffab3d;
-  font-size: 17px;
+  left: 15px;
+  top: 0;
+  background: #febd69;
+  color: #131921;
+  min-width: 19px;
+  text-align: center;
+  border-radius: 12px;
+  font: bold 12px/19px Arial;
+  padding: 0 4px;
+}
+.bar > a,
+.delivery,
+header nav > * {
+  border-radius: 4px;
+}
+.bar > a:hover,
+.delivery:hover,
+header nav > :hover {
+  outline: 1px solid #ffffff99;
+  outline-offset: 4px;
+}
+header :focus-visible {
+  outline: 2px solid #febd69;
+  outline-offset: 2px;
+}
+header nav > * {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 32px;
 }
 .bar form {
   flex: 1;
+  min-width: 0;
   display: flex;
   background: white;
   border-radius: 6px;
@@ -480,19 +533,43 @@ button:disabled {
 }
 @media (max-width: 640px) {
   .bar {
-    gap: 8px;
+    gap: 6px;
+    padding: 7px 4% 0;
   }
-  .bar > button {
+  .bar .logo {
+    font-size: 26px;
+    margin-right: auto;
+  }
+  .accountLink svg,
+  .ordersLink svg {
+    display: block;
+  }
+  .bar > a span {
     display: none;
   }
-  .bar small {
-    font-size: 10px;
+  .bar > a:not(.logo) {
+    width: 42px;
+    justify-content: center;
   }
-  .logo {
-    font-size: 23px;
+  .cartLink b {
+    left: 21px;
   }
-  .logo svg {
-    width: 62px;
+  .bar .delivery {
+    order: 6;
+    flex-basis: 100%;
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .delivery small {
+    display: inline;
+    font-size: inherit;
+  }
+  .bar select {
+    width: 60px;
+  }
+  nav {
+    padding: 0 4%;
+    font-size: 13px;
   }
   .hero {
     height: 535px;
