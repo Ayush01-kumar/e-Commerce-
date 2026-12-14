@@ -1,0 +1,21 @@
+{
+  "name": "ayush",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "check": "npm run check --workspaces",
+    "build": "npm run build --workspaces",
+    "start": "concurrently -k \"npm start -w backend\" \"npm start -w frontend\"",
+    "db": "npm run db -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9",
+    "typescript": "~5.9.3",
+    "@types/node": "^22",
+    "prettier": "^3"
+  }
+}

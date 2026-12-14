@@ -1,0 +1,28 @@
+{
+  "name": "backend",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/src/index.js",
+    "check": "tsc --noEmit",
+    "db": "prisma generate && prisma migrate deploy && tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^3",
+    "cors": "^2",
+    "dotenv": "^17",
+    "express": "^5",
+    "express-rate-limit": "^8",
+    "jsonwebtoken": "^9",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2",
+    "@types/express": "^5",
+    "@types/jsonwebtoken": "^9",
+    "prisma": "^6.19.0",
+    "tsx": "^4"
+  }
+}

@@ -1,0 +1,87 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+enum Role {
+ USER
+ ADMIN
+}
+enum Status {
+ PENDING
+ CONFIRMED
+ SHIPPED
+ DELIVERED
+}
+model User {
+ id String @id @default(cuid())
+ name String
+ email String @unique
+ passwordHash String
+ role Role @default(USER)
+ createdAt DateTime @default(now())
+ orders Order[]
+ cart CartItem[]
+}
+model Category {
+ id String @id
+ name String
+ slug String @unique
+ imageUrl String
+ badgeText String
+ products Product[]
+}
+model Product {
+ id String @id
+ title String
+ slug String @unique
+ description String
+ price Int
+ mrp Int
+ discountPercent Int
+ stock Int
+ rating Float
+ reviewCount Int
+ imageUrl String
+ model3dType String
+ colors Json
+ categoryId String
+ category Category @relation(fields:[categoryId], references:[id])
+ createdAt DateTime @default(now())
+ cart CartItem[]
+ items OrderItem[]
+}
+model CartItem {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId], references:[id])
+ productId String
+ product Product @relation(fields:[productId], references:[id])
+ selectedColor String
+ quantity Int
+ @@unique([userId,productId,selectedColor])
+}
+model Order {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId], references:[id])
+ totalAmount Int
+ status Status @default(PENDING)
+ shippingAddress String
+ createdAt DateTime @default(now())
+ items OrderItem[]
+ @@index([userId,createdAt])
+}
+model OrderItem {
+ id String @id @default(cuid())
+ orderId String
+ order Order @relation(fields:[orderId], references:[id])
+ productId String
+ product Product @relation(fields:[productId], references:[id])
+ title String
+ selectedColor String
+ quantity Int
+ unitPrice Int
+}

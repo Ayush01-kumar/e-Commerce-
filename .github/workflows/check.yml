@@ -1,0 +1,32 @@
+name: Store checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ayushdev
+          POSTGRES_DB: ayush
+        ports:
+          - 5433:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          cp backend/.env.example backend/.env
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> backend/.env
+          npm install
+          npm run db
+          npm run check
+          npm run build
+      - run: |
+          npm start -w backend &
+          curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://localhost:5000/api/categories
+          node backend/smoke.mjs
