@@ -1,5 +1,9 @@
 # Ayush
 
+**[Open Ayush on localhost:3000](http://localhost:3000)** · [First-time setup](#first-run-on-macos)
+
+After setup, start PostgreSQL and run `npm run dev` from the repository root. Keep the terminal running and open the link on the same computer. Next.js automatically updates the page when you save frontend changes. Refresh the page after API changes to fetch fresh data.
+
 Next.js App Router storefront and Express REST API in npm workspaces. Prices are whole Indian rupees. Checkout records a pending cash-on-delivery order. There is no card processing or fulfilment service.
 
 ## First run on macOS
