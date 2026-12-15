@@ -113,8 +113,12 @@ header nav > * {
   align-items: center;
   min-height: 32px;
 }
-.bar form {
+.searchBox {
+  position: relative;
   flex: 1;
+  min-width: 0;
+}
+.bar form {
   min-width: 0;
   display: flex;
   background: white;
@@ -163,10 +167,63 @@ footer a:hover,
 .panel a:hover {
   text-decoration: underline;
 }
+.matches {
+  position: absolute;
+  top: calc(100% + 5px);
+  width: 100%;
+  z-index: 2;
+  background: white;
+  color: #131921;
+  box-shadow: 0 12px 30px #101a3333;
+  border-radius: 10px;
+  max-height: min(390px, 52dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.matches li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 7px 16px;
+  cursor: pointer;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.matches li:hover,
+.matches li[aria-selected="true"] {
+  background: #fff1da;
+}
+.matches img {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+}
 .shade {
   position: fixed;
-  inset: 0;
-  background: #0007;
+  inset: 0 auto 0 0;
+  margin: 0;
+  border: none;
+  padding: 0;
+  max-height: none;
+  height: 100dvh;
+  max-width: 100vw;
+}
+.shade::backdrop {
+  background: #08152388;
+}
+body:has(.shade[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shade[open] {
+    animation: drawer-in 0.23s ease-out;
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
 }
 aside {
   background: white;
@@ -510,7 +567,7 @@ button:disabled {
     font-size: 12px;
     gap: 12px;
   }
-  .bar form {
+  .searchBox {
     order: 5;
     flex-basis: 100%;
   }

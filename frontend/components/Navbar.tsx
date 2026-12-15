@@ -5,12 +5,12 @@ import {
   UserRound,
   Menu,
   MapPin,
-  Search,
   ShoppingCart,
   X,
 } from "lucide-react";
 import { useStore } from "./store";
-import { useState, useEffect } from "react";
+import ProductSearch from "./ProductSearch";
+import { useState, useEffect, useRef } from "react";
 export function Logo() {
   return (
     <Link className="logo" href="/" aria-label="Ayush home">
@@ -28,6 +28,13 @@ export default function Navbar() {
   const { user, cart, categories } = useStore();
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const [panel, set] = useState("");
+  const drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!panel) return;
+    const dialog = drawer.current!;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [panel]);
   const [place, loc] = useState("India");
   useEffect(() => {
     loc(localStorage.place || "India");
@@ -42,26 +49,7 @@ export default function Navbar() {
             <small>Deliver to</small> {place}
           </span>
         </button>
-        <form role="search" action="/products">
-          <select aria-label="Category" name="category">
-            <option value="">All</option>
-            {categories.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {({ beauty: "Beauty", toys: "Toys" } as Record<string, string>)[
-                  c.slug
-                ] || c.name}
-              </option>
-            ))}
-          </select>
-          <input
-            name="search"
-            placeholder="Search products"
-            aria-label="Search products"
-          />
-          <button aria-label="Search">
-            <Search />
-          </button>
-        </form>
+        <ProductSearch />
         <Link
           className="accountLink"
           aria-label={user ? "Account for " + user.name : "Sign in"}
@@ -111,7 +99,13 @@ export default function Navbar() {
         </Link>
       </nav>
       {panel && (
-        <div className="shade" onClick={() => set("")}>
+        <dialog
+          ref={drawer}
+          aria-label={panel}
+          className="shade"
+          onCancel={() => set("")}
+          onClick={() => set("")}
+        >
           <aside onClick={(e) => e.stopPropagation()}>
             <button
               className="float-right"
@@ -124,11 +118,16 @@ export default function Navbar() {
             {panel.startsWith("All") ? (
               categories.map((c) => (
                 <Link
-                  className="block py-3"
+                  className="flex items-center gap-3 py-3 hover:bg-slate-100"
                   key={c.slug}
                   onClick={() => set("")}
                   href={"/products?category=" + c.slug}
                 >
+                  <img
+                    src={c.imageUrl}
+                    alt=""
+                    className="w-12 h-12 rounded-lg object-cover"
+                  />
                   {c.name}
                 </Link>
               ))
@@ -157,7 +156,7 @@ export default function Navbar() {
               </form>
             )}
           </aside>
-        </div>
+        </dialog>
       )}
     </header>
   );
