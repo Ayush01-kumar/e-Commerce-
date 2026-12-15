@@ -342,7 +342,8 @@ img {
   transform: rotateY(-9deg);
 }
 .glass:hover {
-  transform: rotateY(12deg) rotateX(6deg) translateY(-6px);
+  transform: translateY(-5px) rotateY(var(--yaw, 0deg))
+    rotateX(var(--pitch, 0deg));
 }
 .glass a {
   display: flex;
@@ -399,30 +400,105 @@ img {
 .next {
   right: 1.5%;
 }
+
+.hero {
+  touch-action: pan-y pinch-zoom;
+}
+.hero :focus-visible {
+  outline: 3px solid #006394;
+  outline-offset: 3px;
+}
+.copy a svg {
+  margin-left: 8px;
+  transition: transform 0.25s;
+}
+.copy a:hover svg {
+  transform: translateX(5px);
+}
+.glass a div {
+  border-radius: 11px;
+  transition: background 0.25s;
+}
+.glass img {
+  mix-blend-mode: luminosity;
+  opacity: 0.86;
+}
+.glass {
+  transition:
+    transform 0.16s ease-out,
+    border-color 0.3s;
+}
 .dots {
   position: absolute;
   bottom: 14%;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 7px;
-  background: #ffffffb0;
-  padding: 9px 12px;
-  border-radius: 20px;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 28px;
+  background: #ffffffdf;
+  backdrop-filter: blur(14px);
 }
 .dots button {
-  background: #83939e;
+  height: 32px;
+  min-width: 26px;
+  display: grid;
+  place-items: center;
+}
+.dots button[aria-pressed]::before {
+  content: "";
+  border-radius: 12px;
+  background: #86929e;
   width: 9px;
   height: 9px;
-  border-radius: 20px;
+  transition: width 0.25s;
 }
-.dots [aria-pressed="true"] {
-  background: #131921;
-  width: 25px;
+.dots [aria-pressed="true"]::before {
+  width: 28px !important;
+  background: #131921 !important;
+}
+.dots .playback {
+  margin-left: 5px;
+  border-left: 1px solid #ccd4db;
+  padding-left: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .copy > * {
+    animation: hero-rise 0.48s both;
+  }
+  .hero .copy h1 {
+    animation-delay: 0.06s;
+  }
+  .hero .copy p {
+    animation-delay: 0.12s;
+  }
+  .hero .copy a {
+    animation-delay: 0.18s;
+  }
+  .glass {
+    animation: hero-rise 0.55s 0.12s backwards;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero .glass {
+    transform: none;
+  }
 }
 .categories {
   position: relative;
-  margin: -4vw auto 26px;
+  margin: max(-4vw, -65px) auto 26px;
   width: 96%;
   max-width: 1800px;
   gap: 1.4vw;
@@ -658,7 +734,7 @@ button:disabled {
     font-size: 13px;
   }
   .floating {
-    bottom: 13%;
+    bottom: 15%;
     left: 3%;
     right: 3%;
     display: flex;

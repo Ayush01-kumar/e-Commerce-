@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useStore, useData, Product, money } from "../../../components/store";
 const Viewer = dynamic(() => import("../../../components/ProductViewer3D"), {
   ssr: false,
@@ -15,6 +15,16 @@ export default function Detail() {
     [busy, lock] = useState(false),
     [msg, say] = useState("");
   const router = useRouter();
+  useEffect(() => {
+    if (!p) return;
+    const name = new URLSearchParams(window.location.search).get("finish");
+    set(
+      Math.max(
+        0,
+        p.colors.findIndex((color) => color.name === name),
+      ),
+    );
+  }, [p]);
   if (!p)
     return <section className="wrap">{error || "Loading product…"}</section>;
   const c = p.colors[i];
