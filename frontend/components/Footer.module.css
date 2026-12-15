@@ -1,0 +1,139 @@
+.footer {
+  background: #232f3e;
+  color: white;
+}
+.footer :is(a, button):focus-visible {
+  outline: 3px solid #febd69;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  background: #37475a;
+  font-weight: 600;
+}
+.footer .top:focus-visible {
+  outline-offset: -4px;
+}
+.top:hover {
+  background: #46596f;
+}
+.top svg,
+.columns h2 svg {
+  color: #febd69;
+  flex: none;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1200px;
+  padding: 48px 4%;
+  margin: auto;
+}
+.columns h2 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 16px;
+  color: white;
+  margin: 0 0 12px;
+  line-height: 1.35;
+}
+.columns a,
+.legal a {
+  display: inline-flex;
+  align-items: center;
+  color: #d4deea;
+  min-height: 34px;
+}
+.footer a:hover {
+  color: #febd69;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.brand {
+  text-align: center;
+  background: #131921;
+  border-top: 1px solid #ffffff1a;
+  padding: 28px 16px 22px;
+}
+.brand > a:hover {
+  text-decoration: none;
+  color: white;
+}
+.legal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 12px;
+  color: #b9c6d6;
+  font-size: 13px;
+}
+.legal span {
+  color: #8193a9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top,
+  .top svg,
+  .columns a {
+    transition:
+      transform 0.2s,
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .top:hover svg {
+    transform: translateY(-3px);
+  }
+  .columns a:hover {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 960px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 32px 6%;
+  }
+  .columns a,
+  .legal a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 560px) {
+  .columns {
+    padding: 28px 5%;
+    gap: 24px 16px;
+  }
+  .columns h2 {
+    flex-direction: column;
+    align-items: start;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .columns a {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .legal span:last-of-type {
+    display: none;
+  }
+  .legal p {
+    width: 100%;
+  }
+}
+@media (max-width: 340px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .columns h2 {
+    flex-direction: row;
+    align-items: center;
+  }
+}
