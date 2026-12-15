@@ -276,7 +276,6 @@ img {
   width: 43%;
 }
 .copy span,
-.tile span,
 .tools > * {
   display: inline-block;
   border: 1px solid #ffffffad;
@@ -525,12 +524,6 @@ h2 {
 .tile:hover img {
   transform: perspective(700px) rotateX(4deg) rotateY(-5deg) scale(1.025);
   box-shadow: 0 9px 18px #10213033;
-}
-.tile span {
-  position: absolute;
-  right: 9px;
-  top: 9px;
-  color: #131921;
 }
 .wrap,
 .panel {
